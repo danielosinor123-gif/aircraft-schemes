@@ -43,8 +43,11 @@ placement, and that decision is now a number, not an assertion.
 
 See `view-top.svg`, `view-side.svg`, `view-front.svg` — **orthographic projections
 generated from the CAD model itself** (`model.py`), not hand-drawn renders — plus
-`kestrel-x1.step` / `kestrel-x1.stl` (parametric scheme model). Open the SVGs in any
-browser; open the STEP in FreeCAD/Onshape/etc.
+`view-turntable.gif`, a **labeled turntable animation rendered from the same STL**
+by `tools/render_turntable.py` (painter's-algorithm software render, no AI image
+model involved — see PROV-2026-11-28-01), plus `kestrel-x1.step` / `kestrel-x1.stl`
+(parametric scheme model). Open the SVGs/GIF in any browser; open the STEP in
+FreeCAD/Onshape/etc.
 
 - **Top view:** straight high-AR wing, diagonal truss strut from lower fuselage
   to mid-wing, 7 ducted fans per side on the trailing edge, wide fuselage.

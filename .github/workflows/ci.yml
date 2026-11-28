@@ -63,6 +63,8 @@ jobs:
           e = json.load(open('schemes/kestrel-x1/analysis/energy-cost.json'))
           assert e['claim_id'] == 'ECON-1' and e['self_test']['pass'] is True
           assert e['mission']['breakeven_elec_price_usd_per_kwh'] > 0
+          gif = open('schemes/kestrel-x1/view-turntable.gif','rb').read()
+          assert gif[:6] in (b'GIF87a', b'GIF89a') and len(gif) > 100_000, 'turntable gif missing/corrupt'
           pr = json.load(open('schemes/kestrel-x1/analysis/propulsion.json'))
           assert pr['claim_id'] == 'PROP-1'
           assert all(s['pass'] for s in pr['self_tests_vs_published'])
