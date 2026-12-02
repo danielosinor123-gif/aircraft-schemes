@@ -1,0 +1,6 @@
+{
+  "tvd_vs_ideal": 0.174560546875,
+  "shots": 4096,
+  "depth": 10,
+  "approx_effective_2q_error_per_layer": 0.0174560546875
+}

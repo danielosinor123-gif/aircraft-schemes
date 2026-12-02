@@ -94,3 +94,29 @@ docs/BUGS.md       bug & provenance log
   not validated performance — see `docs/cfd-results.md` for the limitations
   and the next-step ladder.
 - Bugs and provenance incidents are logged in `docs/BUGS.md`.
+
+---
+
+## Quantum computing research project (2026)
+
+This repo also contains a second, independent project: a **room-temperature,
+all-optical protected qubit lattice** (photonic-crystal cavity array + defect
+emitters), with full design spec, free QuTiP simulations, IBM cloud-hardware
+validation, and a paper/poster draft:
+
+- `docs/hybrid-optical-lattice-quantum-computer.md` — design spec
+- `sim/` — QuTiP simulations (`python sim/run_all.py`; figures in `sim/figures/`)
+- `ibm_test_plan/` — IBM Quantum hardware test plan + results (`ibm_test_plan/results/`)
+- `paper/` — paper draft, poster outline, opportunities map
+- `research/` — emitter-host chemistry study (prompt + memo + data)
+
+### Licensing
+
+- **Code** in this repository is licensed under the **Apache License 2.0** (see
+  `LICENSE`). Anyone may use, modify, and distribute it with attribution; the
+  license also includes an explicit patent grant.
+- **Written work** (`docs/`, `paper/`, `research/` markdown) is licensed under
+  **Creative Commons Attribution 4.0 (CC BY 4.0)** — cite the author and you may
+  reuse/adapt freely: https://creativecommons.org/licenses/by/4.0/
+- IBM API tokens are never committed; `ibm_test_plan/` reads `QISKIT_IBM_TOKEN`
+  from the environment only.

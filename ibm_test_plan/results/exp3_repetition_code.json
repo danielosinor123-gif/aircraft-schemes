@@ -1,0 +1,17 @@
+{
+  "3": {
+    "logical_error_rate": 0.1298828125,
+    "shots": 2048,
+    "rounds": 20
+  },
+  "5": {
+    "logical_error_rate": 0.19091796875,
+    "shots": 2048,
+    "rounds": 20
+  },
+  "7": {
+    "logical_error_rate": 0.34716796875,
+    "shots": 2048,
+    "rounds": 20
+  }
+}
