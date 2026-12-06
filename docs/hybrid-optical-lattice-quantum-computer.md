@@ -199,6 +199,62 @@ optical-band qubits and superconducting qubits cannot share a volume.
 | D3 | Charge noise / TLS | fluctuating surface E-fields, DC–MHz | line position (spectral diffusion), charge state, cavity frequency | No — quasi-static local field | passivation/ALD/isotopes/spacers; clock points; ~10⁻⁴/round |
 | D4 | Superconductors + 385 THz | ℏω = 1.59 meV ≫ 2Δ (pair breaking) | any superconducting qubit in the optical path | No — categorical incompatibility | routing rule: no superconducting elements in optical volume; SNSPDs OK as detectors |
 
+### 6.2 Mitigations / optimizations for D1–D4 (with sim evidence `sim/exp5_inband.py`)
+
+**D1 spontaneous emission → make it heralded, then let the code eat it.** The band
+gap suppresses free-space decay (F_p,fs < 1) while the cavity Purcell-enhances
+decay into the readout waveguide (F_p ~ 10²–10³ at Q = 10⁷, V ≈ 0.5(λ/n)³), so a
+lost excitation almost always produces a *detected* photon in the output — a
+heralded erasure, which the erasure-biased surface code tolerates up to ~40 %
+(vs ~1 % for Pauli). Sim exp5(B): heralded fraction of lost excitations reaches
+~100 % already at band-gap suppression F_bg ≈ 10³ (g = 10κ). Memory qubits park
+in spin clock states where
+γ_rad ≈ 0 (T₁ ~ hours). Net effect: D1 is not "reduced" — it is *converted* into
+the dominant-but-manageable erasure row κ·t_round ≈ 0.5–4 %.
+
+**D2 phonons at 300 K → choose the emitter to maximize the usable margin, and
+keep gates short.** γ_phonon cannot be shielded, so optimize two numbers:
+(i) **g/γ_phonon** — sim exp5(A) with 300 K phonon dephasing γ_phonon = g/11
+(NV⁻ calc margin): g²(0) crosses 0.5 at g/κ ≈ 5 (vs ≈ 3 without dephasing in
+exp1) and falls to 0.045 at g/κ = 30 — in-band dephasing shifts the threshold
+but does not destroy the gate when g ≫ γ_phonon, it only adds a floor to g²(0); gate time
+~π/g ≪ 1/γ_phonon when g ≫ γ_phonon, so the qubit rarely sees the bath during a
+gate. (ii) **Debye–Waller / Huang–Rhys** — the ZPL fraction exp(−S) sets how
+much emission is coherent: sim exp5(D) gives NV⁻ S ≈ 3.2 → ~4 % ZPL, SiV⁻
+S ≈ 0.23 → ~79 %, GeV/SnV ~ 80 %. **Consequence (refines §7): for the optical
+gate/readout/entangling layer, centrosymmetric group-IV emitters (SiV/GeV/SnV)
+are preferred at 300 K — strong ZPL *and* inversion symmetry (helps D3) — while
+NV⁻/¹²C (best measured spin T₁ ~ ms at 300 K, g/γ ≈ 11) or 4H-SiC V_Si serves
+as the spin memory layer.** Per-candidate optical gate Pauli ≈ (1 − DW) + γ_phonon/g.
+
+**D3 charge noise / spectral diffusion → chemistry + symmetry + refocusing.**
+Passivation (H-termination, 5–10 nm ALD Al₂O₃/HfO₂, hBN spacer) cuts the
+surface charge-trap density; ¹²C/¹⁵N isotope engineering removes nuclear-spin
+noise; **inversion-symmetric (group-IV) emitters have no first-order Stark
+shift**, so charge noise acts only in second order — sim exp5(C) at T = 4/σ:
+Ramsey coherence 0.001, spin echo 0.92 (fully refocuses static detuning),
+second-order point (effective noise σ/20) 0.91 — i.e. echo/clock operation
+recovers essentially all the quasi-static charge noise (limited only by T₂).
+Charge-state stability (gating /
+chemical-potential control) prevents blinking. Residual budgeted ~10⁻⁴/round.
+
+**D4 superconductors vs 385 THz → hard routing rule, quantified.** One 385 THz
+photon carries 1.59 meV ≈ 4400 × 2Δ_Al, i.e. breaks thousands of Cooper pairs;
+quasiparticle poisoning then flips any nearby superconducting qubit. Therefore:
+**zero superconducting qubits/junctions/resonators in the optical volume** —
+control is all-optical (lasers), readout is photon counting; SNSPDs are allowed
+*as detectors* (absorption is their function; they hold no state between
+clicks). The light-tight box + Faraday-filtered fibers (§6) is simultaneously
+the superconductor-protection measure. This is a categorical exclusion, not a
+noise row.
+
+**Combined in-band Pauli estimate per round (concept level):** optical gate
+≈ (1 − DW) + γ_phonon/g + γ_rad/g·F_bg; memory ≈ spectral-diffusion residual +
+echo-refocused; erasure = (κ + γ_fs)·t_round (heralded). With group-IV optical
+layer (DW ≈ 0.8, g/2π ~ 6–14 GHz, γ_phonon/2π ~ 1–5 GHz) → gate Pauli ~ 10⁻²,
+erasure ~ 0.5–4 % → same d ≈ 9–13 conclusion as §8, now with D1–D4 explicitly
+priced in.
+
 ## 7. Platform comparison (same photonic lattice, two emitter choices)
 
 | Dimension | Trapped atom (A1) | Defect emitter (A2) |

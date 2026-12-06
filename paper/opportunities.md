@@ -2,6 +2,23 @@
 
 Two lanes: **your age (high school)** and **above your age (undergrad-and-up / all-ages)** — the all-ages ones you can enter now, the undergrad ones become relevant the moment you're in college.
 
+> **US-only (skip if you're not a US resident): Regeneron STS, Davidson Fellows, NSF REU, Goldwater, RSI/Simons/BU RISE/Clark.**
+
+## Lane 0 — GLOBAL / not country-specific (open from any country)
+
+| # | Opportunity | Details | Fit |
+|---|---|---|---|
+| G1 | **Regeneron ISEF** | Finals are international — 60+ countries via Society-affiliated fairs. Check findafair.societyforscience.org **for your country**: if your country has an affiliated fair, you enter there (Jan–Apr) → ISEF 2027, Los Angeles, May 2027. If not, check your national science fair | The one big international research fair |
+| G2 | **Breakthrough Junior Challenge** | Fully global, ages 13–18, 60-sec video; 2027: opens May 11, video due **Sept 15, 2027**; $250k scholarship + $50k teacher + $100k lab | Perfect for the optical-window explainer |
+| G3 | **QHack** (qhack.ai) | Global online quantum hackathon, all ages, teams ≤4, $67k prizes in 2026 | Your Qiskit skills transfer |
+| G4 | **arXiv preprint (quant-ph)** | Global, free, any age (new submitters need an endorsement from an existing arXiv author — ask any teacher/mentor who has published) | Do now; repo is already public |
+| G5 | **JEI** (emerginginvestigators.org) | Student journal accepting middle/high-school authors internationally (verify current policy — an adult submits for you) | Publication line on CV |
+| G6 | **IBM Quantum: Qiskit Global Summer School + Quantum Challenge** | Global, free, online; you already use the Open Plan | Credential + network |
+| G7 | **Qubit by Qubit / QWorld** | Global free quantum education + internships | CV building |
+| G8 | **Remote research programs: Pioneer Academics, Lumiere** | Fully international (paid, online, with Stanford/Yale mentors) | Summer research without leaving your country |
+| G9 | **IEEE QCE / major quantum conferences** | Global; student poster/paper competitions, often free abstract submission | Later, with a mentor |
+| G10 | **International science olympiads** (IPhO/ICHO/IMO via your national team) | Global; competition (not research) but strong CV signal | Optional side lane |
+
 ## Lane 1 — open to high schoolers (enter now)
 
 | # | Opportunity | What it is | Key dates (verify before relying) | Fit for this project |
