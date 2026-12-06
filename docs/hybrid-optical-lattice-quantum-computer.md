@@ -118,6 +118,87 @@ noise overlaps the optical resonance (stray resonant light) or arrives as rare
 broadband impulses (correctable). Immunity is *spectral*, and spectral claims are
 checkable.
 
+### 6.1 In-band / material error channels — precise definitions
+
+The gap stack (§5) only blocks *radiative, out-of-band* perturbations. Four
+channels are **in-band or non-radiative** and therefore need their own
+definitions and mitigations. These are the channels the design must be honest
+about.
+
+**D1 — Spontaneous emission (radiative decay of the emitter).** An excited
+two-level emitter in vacuum decays at the Wigner–Weisskopf rate
+γ_rad = ω_q³|μ|²/(3πε₀ℏc³), which scales as ω³. At the qubit frequency
+ω_q/2π ≈ 385 THz with |μ| ~ 5 D this gives γ_rad/2π ~ 10–20 MHz (e.g. NV⁻:
+τ ≈ 12 ns → ~13 MHz); the *same* emitter at 6 GHz would radiate ~10⁸× slower.
+So the qubit transition itself radiates — this is **in-band by definition** (it
+is the qubit frequency) and no spectral gap can remove it. In our design it is
+the intended, *heralded* erasure channel: a lost excitation is detectable (no
+photon in the expected channel), so it converts to an erasure the
+erasure-biased code handles (threshold ~40 %). Controls: the photonic band gap
+suppresses decay into all non-cavity modes (Purcell suppression F_p < 1), while
+the cavity Purcell-enhances decay into the readout waveguide
+(F_p = 3Q(λ/n)³/(4π²V) ~ 10²–10³ at Q = 10⁷, V ≈ 0.5(λ/n)³), and idle qubits
+park in spin clock states whose radiative rate is ~0 (T₁ ~ hours). Residual:
+quantum efficiency of the ZPL (Debye–Waller factor, see D2) — budgeted in the
+emitter-decay row ~10⁻⁶–10⁻⁷ (atoms) / ~10⁻²–10⁻¹ sideband loss (defects).
+
+**D2 — Solid-state phonons at 300 K.** Electron–phonon coupling (Huang–Rhys)
+acts on the emitter in two ways: (i) **homogeneous broadening** of the
+zero-phonon line via one-/two-phonon Raman scattering, γ_phonon(T). At 300 K,
+phonon modes up to kT = 25.8 meV = 6.2 THz are thermally occupied (n ≈ 1), so
+any defect coupled to acoustic phonons in that range sees an effective thermal
+bath: measured γ_phonon/2π ~ 1 GHz (NV⁻) up to 100+ GHz (TMDC vacancies, hBN
+V_B⁻) at 300 K. This is why the emitter study found **g > γ_phonon is the
+binding constraint** on blockade. (ii) **Phonon sideband**: only the
+Debye–Waller fraction of emission stays in the ZPL; the rest leaves as ZPL +
+phonon and carries no qubit information — lowering gate/readout QE. **Why the
+gap stack doesn't cover it:** phonons are lattice vibrations inside the host
+crystal, not photons — a photonic band gap does nothing to them. The optical
+window empties *radiative* modes only; phonons are the always-present,
+non-radiative in-band channel at 300 K. Mitigation is the emitter choice +
+margin (NV⁻/¹²C: calc g/γ ≈ 11), not shielding. Budget rows: emitter linewidth
+γ and gate Pauli ~ γ/g.
+
+**D3 — Charge noise (surface/interface charge traps, TLS).** Trapped charges
+at surfaces, dangling bonds and adsorbates produce a fluctuating local field
+E(t); the defect line shifts by the Stark effect δω ≈ Δμ·E(t) and the cavity
+mode shifts via the same two-level systems (ε modulation). Observable
+consequences: **spectral diffusion** (ZPL wanders ~GHz over ms–s at 300 K; the
+< 100 nm surface layer dominates), **blinking / charge-state switching**
+(e.g. NV⁻ ↔ NV⁰), and cavity frequency drift (recalibration cadence). It also
+causes **quenching**: an emitter within ~100 nm of a lossy surface loses
+quantum efficiency to surface modes. **Why the gap stack doesn't cover it:**
+it is quasi-static (DC–MHz) *local field* noise acting directly on the
+emitter/cavity — there is no frequency to gap. Mitigation is chemical and
+structural, not photonic: H-termination, 5–10 nm ALD Al₂O₃/HfO₂ passivation,
+isotope engineering (¹²C diamond, ¹⁵N hBN), charge-state control (gating /
+chemical potential), hBN spacer layers, and operating at first-order
+field-insensitive (clock) points. Budget rows: spectral diffusion + cavity drift
+~10⁻⁴/round (see `research/D-state-emitter-memo.md` recipes).
+
+**D4 — Superconductors vs 385 THz light ("shattering").** A superconductor has
+a pairing gap 2Δ; a photon with ℏω > 2Δ breaks a Cooper pair into two
+quasiparticles. At 385 THz, ℏω = 1.59 meV ≫ 2Δ_Al ≈ 0.36 meV (≡ 88 GHz,
+T_c = 1.2 K): every optical photon absorbed in aluminum breaks pairs, and the
+excess energy relaxes into a quasiparticle cascade. Quasiparticles tunnel
+across Josephson junctions and flip the qubit — T₁ collapse ("quasiparticle
+poisoning"). Even Nb (2Δ ≈ 2.4 meV ≡ 585 GHz) suffers from multi-photon and
+sub-gap processes. **Design rule:** no superconducting element (qubit,
+junction, resonator) may ever be exposed to the optical path — 385 THz light
+is effectively ionizing for Cooper pairs. Our architecture satisfies this by
+being all-optical (control = lasers, readout = photon counting); note that
+superconducting *detectors* (SNSPDs) are fine — absorption is their function
+and they hold no quantum state between clicks. This is a categorical
+incompatibility excluded by routing/isolation, not a suppressible noise row:
+optical-band qubits and superconducting qubits cannot share a volume.
+
+| # | Channel | Mechanism / scale at 300 K | Attacks | Covered by gap stack? | Budget row / mitigation |
+|---|---|---|---|---|---|
+| D1 | Spontaneous emission | γ_rad = ω³μ²/3πε₀ℏc³; ~10–20 MHz at 385 THz | emitter qubit directly | No — it IS the qubit frequency | heralded erasure (κ + γ)·t_round; band-gap Purcell suppression; spin memory |
+| D2 | Phonons | kT = 6.2 THz thermal phonons; γ_phonon ~ 1–100+ GHz | emitter linewidth, QE (sideband) | No — non-radiative | emitter choice (g/γ ≈ 11 calc for NV⁻/¹²C); gate Pauli ~ γ/g |
+| D3 | Charge noise / TLS | fluctuating surface E-fields, DC–MHz | line position (spectral diffusion), charge state, cavity frequency | No — quasi-static local field | passivation/ALD/isotopes/spacers; clock points; ~10⁻⁴/round |
+| D4 | Superconductors + 385 THz | ℏω = 1.59 meV ≫ 2Δ (pair breaking) | any superconducting qubit in the optical path | No — categorical incompatibility | routing rule: no superconducting elements in optical volume; SNSPDs OK as detectors |
+
 ## 7. Platform comparison (same photonic lattice, two emitter choices)
 
 | Dimension | Trapped atom (A1) | Defect emitter (A2) |
@@ -235,6 +316,11 @@ swing factors and run the falsifiable test:
    resonant light into a cavity → error rises. Flat-then-rises = the concept works.
 
 ## 12. Open problems / risks
+
+- The four in-band/material channels (spontaneous emission, 300 K phonons,
+  charge noise, superconductor–optical incompatibility) are **defined in §6.1**
+  — they are not covered by the gap stack and drive the emitter choice,
+  passivation chemistry, and the all-optical routing rule.
 
 - Atom–chip proximity at 300 K (A1): surface forces, chip heating, atom loss →
   nanofiber traps, wide-bandgap materials, or topology B with larger-mode coupling.
