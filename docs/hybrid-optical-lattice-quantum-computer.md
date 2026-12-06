@@ -56,6 +56,27 @@ Platform variants for the emitter (compared in §7):
 - **A2: solid-state defect emitters** (hBN vacancies, NV/SiV in diamond, SiC) embedded
   in the cavities — chip-native, no atom trapping, but RT phonon-broadened linewidths.
 
+### 3.1 Materials / bill of materials (concept level)
+
+Subsystem-by-subsystem material choices, each tied to a noise row or constraint.
+Chemistry details and recipes: `research/D-state-emitter-memo.md` + `emitter_recipes.*`.
+
+| Subsystem | Material | Why (constraint it serves) |
+|---|---|---|
+| Photonic chip: PhC cavities + waveguides (suspended membrane) | **SiN** (low-loss, Q up to 10⁷–10⁸ in L3 cavities, CMOS-compatible) — or **diamond** PhC if emitters are in-situ group-IV; **4H-SiC** as telecom (~1100 nm) alternative | crystalline, low-TLS materials → cavity-drift row (§6); band gap → D1 Purcell suppression |
+| Emitter host (A2, optical gate layer) | **¹²C-enriched CVD diamond with group-IV defects (SiV/GeV/SnV)** in-situ in the PhC cavity — preferred per §6.2 (ZPL fraction ~80 %, inversion symmetry → D3 second-order only, demonstrated strong coupling) | D2 (low Huang–Rhys), D3 (no first-order Stark) |
+| Emitter host (memory layer) | **NV⁻ in ¹²C diamond** or **V_Si in 4H-SiC** (telecom) — best measured spin T₁ ~ ms at 300 K | memory row; microwave clock transition, echo-refocused |
+| Emitter creation | group-IV: implant Si/Ge/Sn + high-T anneal; NV⁻: 2 MeV e⁻ irradiation ~10¹⁷ e/cm² + 800–1000 °C vacuum anneal ~2 h | yield/binning (§12) |
+| Surface passivation | **H-termination + 5–10 nm ALD Al₂O₃ or HfO₂**; thin **hBN spacer** between emitter and cavity wall | D3 charge noise/spectral diffusion; quenching < 100 nm |
+| Isotope engineering | ¹²C diamond (kills ¹³C nuclear-spin bath), ¹⁵N | spin T₂, spectral diffusion |
+| Interconnects | SiN waveguides on-chip; tapered/lensed **fibers**; **Faraday isolators + narrowband filters** on every fiber feedthrough | ambient-light row (§6); back-reflection isolation |
+| Packaging | light-tight, EMI-shielded box; **mu-metal** shields around spin-memory region; vibration-isolation mounts; filtered electrical feedthroughs | RF/EMI row, vibration row, magnetic noise on clock states |
+| Single-photon detectors | **Si SPADs** (room temperature, visible/near-IR — pick emitter λ to stay off telecom-InGaAs) — or **SNSPDs** if a small cryostat is used *for readout only* | D4 rule: SNSPDs allowed as detectors (absorption intended, no state held); readout row ~10⁻⁷ dark counts |
+| Per-site cavity tuning | thermal microheaters or free-carrier (electro-optic) tuning, steered by control light; MEMS in Si | sets J per link (§4 knobs); drift recalibration |
+| Control chain | CW lasers locked to ULE/atomic references, EOMs, AWGs, FPGA for the surface-code decoder | phase-noise row ~10⁻⁴/gate (§12); **all non-superconducting** |
+| A1 variant only | UHV chamber ~10⁻¹¹ torr, tweezer optics (Rb/Cs D lines), nanofiber or chip traps | blackbody row on hyperfine memory; atom loss |
+| **Excluded by design** | **no superconducting films/junctions anywhere in the optical path** (D4: 385 THz photon breaks ~4400 Cooper pairs in Al) | categorical, §6.1 D4 |
+
 ## 4. Physics model
 
 Per-site Jaynes-Cummings + hopping:
