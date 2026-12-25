@@ -23,14 +23,15 @@
 
 ## Tier 1 — most likely to reply (mid-career, exact intersection)
 
-### 1. Marina Radulaski — JCH photonic lattices  ⚠️ VERIFY INSTITUTION + EMAIL FIRST
+### 1. Marina Radulaski — UC Davis ECE, Associate Professor (JCH photonic lattices)  ✅ VERIFIED
+**Email:** `mradulaski@ucdavis.edu`  ·  **Profile:** https://ece.ucdavis.edu/directory/marina-radulaski
 **Paper to cite:** arXiv:2606.02756 (photonic JCH → lattice gauge theory, polariton hopping)
 
-> **⚠️ Correction (2026-12-25):** An earlier draft said "UC Merced" — that was unverified and is likely wrong. The arXiv:2606.02756 paper lists affiliations **UC Davis** and **ETH Zürich**, and the on-paper email `marinama@ethz.ch` belongs to co-author **Marina Krstic Marinkovic (ETH Zürich theory), NOT Radulaski**. Radulaski's co-author network (Patton, Norman, Scalettar) is **UC Davis physics**, but her current position is not printed on the paper. **Do not send until you confirm her institution and email manually** (steps at the bottom of this file).
+> **✅ Verified (2026-12-25) via the official UC Davis ECE directory + her profile page:** **Associate Professor, Dept. of Electrical and Computer Engineering, UC Davis**; email **`mradulaski@ucdavis.edu`**. (The earlier "UC Merced" was wrong; and `marinama@ethz.ch` on the paper belongs to co-author Marina Krstic Marinkovic, ETH Zürich — do NOT use it.)
 
 > **Subject:** HS student's room-temperature JCH lattice — question about your polariton-hopping JCH work
 >
-> Dear Dr. Radulaski,
+> Dear Prof. Radulaski,
 >
 > I'm a high-school student independently working on a room-temperature, all-optical quantum lattice: a photonic-crystal cavity array where polaritonic excitations hop between sites (the Jaynes-Cummings-Hubbard model), protected by stacked spectral gaps so it needs no cryostat.
 >
