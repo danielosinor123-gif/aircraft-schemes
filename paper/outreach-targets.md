@@ -23,8 +23,10 @@
 
 ## Tier 1 — most likely to reply (mid-career, exact intersection)
 
-### 1. Marina Radulaski — UC Merced (JCH photonic lattices)
+### 1. Marina Radulaski — JCH photonic lattices  ⚠️ VERIFY INSTITUTION + EMAIL FIRST
 **Paper to cite:** arXiv:2606.02756 (photonic JCH → lattice gauge theory, polariton hopping)
+
+> **⚠️ Correction (2026-12-25):** An earlier draft said "UC Merced" — that was unverified and is likely wrong. The arXiv:2606.02756 paper lists affiliations **UC Davis** and **ETH Zürich**, and the on-paper email `marinama@ethz.ch` belongs to co-author **Marina Krstic Marinkovic (ETH Zürich theory), NOT Radulaski**. Radulaski's co-author network (Patton, Norman, Scalettar) is **UC Davis physics**, but her current position is not printed on the paper. **Do not send until you confirm her institution and email manually** (steps at the bottom of this file).
 
 > **Subject:** HS student's room-temperature JCH lattice — question about your polariton-hopping JCH work
 >
@@ -159,6 +161,9 @@ These are long shots from a cold email, but if one replies it's a career-making 
 
 ## How to find each person's email (do NOT guess)
 
+> **Why manual:** in the agent environment every search engine (Bing, DuckDuckGo, Brave, Ecosia, Mojeek, Startpage, Google Scholar) is bot-blocked and the built-in web search is disabled, so emails can't be auto-extracted reliably. Do these 30-second steps in your own browser. **Never send to a guessed or unverified address.**
+
+0. **Fastest — the paper's PDF footnote:** open the arXiv abstract → click "View PDF" → the first page's author footnote / `*thanks:` line or the `Correspondence` line usually gives the corresponding author's email + current affiliation. (For 2606.02756 the only printed email is a co-author's, so you must confirm Radulaski's separately.)
 1. **Open the arXiv abstract page** (e.g. arxiv.org/abs/2606.02756) → the PDF's first page or the published journal version usually lists the **corresponding author's email**.
 2. **University faculty directory:** search "[full name] [institution] email" — most faculty pages list it.
 3. **Google Scholar / ResearchGate profile:** often shows the institutional email.
