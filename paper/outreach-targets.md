@@ -43,12 +43,15 @@
 > Daniel Osinor Momoh · Abuja, Nigeria
 > Code + paper: https://github.com/danielosinor123-gif/aircraft-schemes
 
-### 2. Michael Hanks — Xanadu / University of Waterloo (loss-tolerant photonic erasure)
+### 2. Michael Hanks — Imperial College London, Blackett Laboratory (loss-tolerant photonic erasure)
 **Paper to cite:** arXiv:2610.01923 (loss-tolerant distributed lattice surgery, 50% interface-erasure threshold)
+**Email:** ⚠️ grab manually — see note (not auto-extractable here)
+
+> **⚠️ Institution corrected (2026-12-25):** an earlier draft said "Xanadu / Waterloo" — that was wrong. arXiv:2610.01923 lists Hanks at **Blackett Laboratory, Imperial College London** (the whole author group is Imperial). His exact email can't be auto-extracted in this environment (Imperial's site is JS-rendered and every search engine is bot-blocked). **Get it in ~1 min in your browser:** Google `Michael Hanks Imperial College London Blackett` → open his `imperial.ac.uk/people/...` profile → his email + job title are listed. Set the salutation (Dr./Prof.) from his title.
 
 > **Subject:** HS student — your 50% erasure-threshold result and my room-temperature photonic lattice
 >
-> Dear [Dr./Mr.] Hanks,
+> Dear Dr. Hanks,
 >
 > I'm a high-school student working on a room-temperature, all-optical quantum lattice where photon loss is the dominant error — so I encode qubits as dual-rail polaritons and convert loss into heralded erasures, exactly the regime your loss-tolerant distributed lattice-surgery paper addresses (arXiv:2610.01923, with the 50% interface-erasure threshold).
 >
