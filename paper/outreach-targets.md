@@ -40,7 +40,8 @@
 > I'm preparing a paper and would value either a quick question about your JCH results, or — since I'm a first-time arXiv submitter — an endorsement. I've attached a 1-page summary and can run the simulations live (they take minutes).
 >
 > Thank you,
-> [Your name] · [School] · [Country]
+> Daniel Osinor Momoh · Abuja, Nigeria
+> Code + paper: https://github.com/danielosinor123-gif/aircraft-schemes
 
 ### 2. Michael Hanks — Xanadu / University of Waterloo (loss-tolerant photonic erasure)
 **Paper to cite:** arXiv:2610.01923 (loss-tolerant distributed lattice surgery, 50% interface-erasure threshold)
@@ -56,7 +57,8 @@
 > I'm preparing a paper and would be grateful for either a quick question about your erasure-threshold analysis or, as a first-time arXiv submitter, an endorsement. 1-page summary attached; happy to run the sims live.
 >
 > Thank you,
-> [Your name]
+> Daniel Osinor Momoh · Abuja, Nigeria
+> Code + paper: https://github.com/danielosinor123-gif/aircraft-schemes
 
 ### 3. Terry Farrelly — Durham University (erasure-dominated photonic decoding)
 **Paper to cite:** arXiv:2611.13630 (PRISM ML decoder for erasure-dominated fusion-based photonic QC)
@@ -70,7 +72,8 @@
 > I've simulated the blockade/band-gap physics in QuTiP and validated measurement-based computation on IBM hardware. I'm preparing a paper and would value either a short question about erasure-dominated decoding or, as a first-time arXiv submitter, an endorsement. 1-page summary attached; I can run the simulations live.
 >
 > Thank you,
-> [Your name]
+> Daniel Osinor Momoh · Abuja, Nigeria
+> Code + paper: https://github.com/danielosinor123-gif/aircraft-schemes
 
 ### 4. Harry Levine — Stony Brook University (dual-rail erasure qubits)
 **Paper to cite:** arXiv:2604.16292 (symmetrically-coupled dual-rail erasure detection)
@@ -86,7 +89,8 @@
 > As a first-time arXiv submitter I'd be grateful for an endorsement, or even a quick question about your erasure-detection fidelities. 1-page summary attached; happy to run the sims live.
 >
 > Thank you,
-> [Your name]
+> Daniel Osinor Momoh · Abuja, Nigeria
+> Code + paper: https://github.com/danielosinor123-gif/aircraft-schemes
 
 ---
 
@@ -104,7 +108,8 @@
 > I've simulated the Jaynes-Cummings-Hubbard lattice in QuTiP and validated the error-correction layer on IBM hardware. I'm preparing a paper and would value either a question about your spectral-tuning method or, as a first-time arXiv submitter, an endorsement. 1-page summary attached; I can run the simulations live.
 >
 > Thank you,
-> [Your name]
+> Daniel Osinor Momoh · Abuja, Nigeria
+> Code + paper: https://github.com/danielosinor123-gif/aircraft-schemes
 
 ### 6. Norikazu Mizuochi / Tetsuri Nishikawa — room-temperature SiC color centers
 **Papers to cite:** arXiv:2612.27781 and 2512.02235 (RT V2 silicon vacancies in 4H-SiC)
@@ -118,7 +123,8 @@
 > I've simulated the photonic-lattice physics in QuTiP and validated the error-correction layer on IBM hardware. I'm preparing a paper and would be grateful for a question about room-temperature SiC linewidths, or — as a first-time arXiv submitter — an endorsement. 1-page summary attached; I can run the simulations live.
 >
 > Thank you,
-> [Your name]
+> Daniel Osinor Momoh · Abuja, Nigeria
+> Code + paper: https://github.com/danielosinor123-gif/aircraft-schemes
 
 ### 7. Lorenzo Pavesi (and Christophe Couteau) — RT single-photon source in SiN photonics
 **Paper to cite:** arXiv:2602.14736 (SiV nanodiamond single-photon source on integrated SiN)
@@ -132,7 +138,8 @@
 > I've simulated the Jaynes-Cummings-Hubbard physics in QuTiP and validated the computation layer on IBM hardware. I'm preparing a paper and would value either a question about your SiV–SiN integration or, as a first-time arXiv submitter, an endorsement. 1-page summary attached; I can run the simulations live.
 >
 > Thank you,
-> [Your name]
+> Daniel Osinor Momoh · Abuja, Nigeria
+> Code + paper: https://github.com/danielosinor123-gif/aircraft-schemes
 
 ### 8. Alex Retzker — Hebrew University (erasure-qubit limits)
 **Paper to cite:** arXiv:2603.11807 (optimal metrology with erasure qubits)
@@ -146,7 +153,8 @@
 > I've simulated the lattice physics in QuTiP and validated the error-correction layer on IBM hardware. I'm preparing a paper and would be grateful for either a short question or, as a first-time arXiv submitter, an endorsement. 1-page summary attached; I can run the simulations live.
 >
 > Thank you,
-> [Your name]
+> Daniel Osinor Momoh · Abuja, Nigeria
+> Code + paper: https://github.com/danielosinor123-gif/aircraft-schemes
 
 ---
 
